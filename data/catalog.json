@@ -1,0 +1,34 @@
+[
+  {
+    "id": "milla_001",
+    "search_code": "milla001",
+    "character": "Milla",
+    "format": "video",
+    "title": "Warm Knit Minimalist",
+    "thumbnail": "/thumbs/milla_001.webp",
+    "date": "2026-12-22",
+    "items": [
+      {
+        "name": "Cardigan Rajut Oversize Coklat",
+        "category": "Outer",
+        "price": "Rp102.690",
+        "link": "https://s.shopee.co.id/9fNQc7VHTH",
+        "in_stock": true
+      },
+      {
+        "name": "Zalmore Basic T-Shirt Putih",
+        "category": "Inner",
+        "price": "Rp68.000",
+        "link": "https://s.shopee.co.id/5VXre77EG7",
+        "in_stock": true
+      },
+      {
+        "name": "It's Basic Jeans Boyfriend Black Highwaist",
+        "category": "Bawahan",
+        "price": "Rp145.000",
+        "link": "https://s.shopee.co.id/7fcME5yyrY",
+        "in_stock": true
+      }
+    ]
+  }
+]

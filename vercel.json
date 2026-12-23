@@ -1,0 +1,13 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/thumbs/:path*",
+      "destination": "/public/thumbs/:path*"
+    },
+    {
+      "source": "/brand/:path*",
+      "destination": "/public/brand/:path*"
+    }
+  ]
+}
