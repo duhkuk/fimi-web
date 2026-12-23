@@ -310,6 +310,46 @@ body {
   outline-offset: 2px;
 }
 
+/* Defer layout/paint hanya untuk kartu jauh di bawah fold (index >= 12) */
+.ootd-card.is-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 160px;
+}
+
+.load-more-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0 8px;
+}
+
+.load-more-wrap[hidden] {
+  display: none;
+}
+
+.scroll-sentinel {
+  width: 100%;
+  height: 1px;
+}
+
+.load-more-btn {
+  padding: 9px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--plum);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.load-more-btn:hover {
+  background: var(--cream);
+}
+
 .ootd-placeholder {
   width: 100%;
   height: 100%;

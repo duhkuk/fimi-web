@@ -1,5 +1,8 @@
 const brandLogo = document.getElementById("brandLogo");
 const gridEl = document.getElementById("catalogGrid");
+const loadMoreWrap = document.getElementById("loadMoreWrap");
+const loadMoreBtn = document.getElementById("loadMoreBtn");
+const scrollSentinel = document.getElementById("scrollSentinel");
 const emptyEl = document.getElementById("emptyState");
 const emptyMessageEl = document.getElementById("emptyMessage");
 const resetFilterBtn = document.getElementById("resetFilterBtn");
@@ -18,6 +21,10 @@ const dialogItemCount = document.getElementById("dialogItemCount");
 const copyLinkBtn = document.getElementById("copyLinkBtn");
 const yearEl = document.getElementById("year");
 
+const PAGE_SIZE = 24;
+const DEFER_RENDER_AFTER = 12;
+const SEARCH_DEBOUNCE_MS = 120;
+
 if (yearEl) {
   yearEl.textContent = String(new Date().getFullYear());
 }
@@ -34,9 +41,12 @@ if (brandLogo) {
 }
 
 let catalogData = [];
+let filteredEntries = [];
+let renderedCount = 0;
 let activeFilter = "all";
 let currentEntry = null;
 let copyResetTimer = null;
+let searchDebounceTimer = null;
 
 // --- Top-layer exit animation fallback (Firefox / Safari) ---
 let supportsDisplayTransition;
@@ -115,6 +125,7 @@ if (dialog) {
 }
 
 function getSearchCode(entry) {
+  if (entry?._code) return entry._code;
   if (entry?.search_code) {
     return String(entry.search_code).trim().toLowerCase();
   }
@@ -129,6 +140,34 @@ function normalizeToken(value) {
 
 function stripLeadingZeros(token) {
   return token.replace(/^([a-z]+)0+(\d+)$/, "$1$2");
+}
+
+// Pre-compute search index sekali saat load agar pencarian ratusan outfit tetap instan
+function indexCatalog(entries) {
+  return entries.map((entry) => {
+    const code = getSearchCode(entry);
+    const codeTokens = [entry.id, entry.search_code || code]
+      .map(normalizeToken)
+      .filter(Boolean);
+    const compactTokens = codeTokens.map(stripLeadingZeros);
+    const haystack = [
+      entry.id,
+      code,
+      entry.title,
+      entry.character,
+      ...(entry.items || []).flatMap((i) => [i.name, i.category || ""]),
+    ]
+      .join(" ")
+      .toLowerCase();
+
+    return {
+      ...entry,
+      _code: code,
+      _haystack: haystack,
+      _codeTokens: codeTokens,
+      _compactTokens: compactTokens,
+    };
+  });
 }
 
 function getPersonaLabel(character) {
@@ -245,7 +284,7 @@ function createCard(entry, index) {
   const code = getSearchCode(entry);
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "ootd-card";
+  button.className = index >= DEFER_RENDER_AFTER ? "ootd-card is-deferred" : "ootd-card";
   button.setAttribute("aria-label", `Lihat produk ${code} — ${entry.title}`);
 
   const img = document.createElement("img");
@@ -286,49 +325,63 @@ function createCard(entry, index) {
   return button;
 }
 
+function updateLoadMoreUI() {
+  if (!loadMoreWrap || !loadMoreBtn) return;
+  const remaining = filteredEntries.length - renderedCount;
+  if (remaining > 0) {
+    loadMoreWrap.hidden = false;
+    loadMoreBtn.textContent = `Muat Lebih Banyak (${remaining} lagi)`;
+  } else {
+    loadMoreWrap.hidden = true;
+  }
+}
+
+function appendNextBatch() {
+  if (renderedCount >= filteredEntries.length) return;
+  const end = Math.min(renderedCount + PAGE_SIZE, filteredEntries.length);
+  const fragment = document.createDocumentFragment();
+  for (let i = renderedCount; i < end; i++) {
+    fragment.append(createCard(filteredEntries[i], i));
+  }
+  gridEl.append(fragment);
+  renderedCount = end;
+  updateLoadMoreUI();
+}
+
 function renderCatalog() {
   const rawQuery = searchInput?.value || "";
   const query = rawQuery.trim().toLowerCase();
   const normalizedQuery = normalizeToken(query);
+  const compactQuery = normalizedQuery ? stripLeadingZeros(normalizedQuery) : "";
 
   if (clearSearchBtn) {
     clearSearchBtn.hidden = rawQuery.length === 0;
   }
 
-  const filtered = catalogData.filter((entry) => {
+  filteredEntries = catalogData.filter((entry) => {
     const matchesCharacter = activeFilter === "all" || entry.character === activeFilter;
     if (!matchesCharacter) return false;
     if (!query) return true;
 
-    const rawHaystack = [
-      entry.id,
-      entry.search_code || "",
-      entry.title,
-      entry.character,
-      ...(entry.items || []).flatMap((i) => [i.name, i.category || ""]),
-    ]
-      .join(" ")
-      .toLowerCase();
-
-    if (rawHaystack.includes(query)) return true;
+    if (entry._haystack.includes(query)) return true;
 
     if (normalizedQuery) {
-      const codeTokens = [entry.id, entry.search_code || ""].map(normalizeToken);
-      if (codeTokens.some((tok) => tok.includes(normalizedQuery))) return true;
-      const compactQuery = stripLeadingZeros(normalizedQuery);
-      if (codeTokens.some((tok) => stripLeadingZeros(tok) === compactQuery)) return true;
+      if (entry._codeTokens.some((tok) => tok.includes(normalizedQuery))) return true;
+      if (entry._compactTokens.some((tok) => tok === compactQuery)) return true;
     }
 
     return false;
   });
 
-  gridEl.replaceChildren(...filtered.map((entry, idx) => createCard(entry, idx)));
+  renderedCount = 0;
+  gridEl.replaceChildren();
+  appendNextBatch();
 
   const isFiltered = Boolean(query) || activeFilter !== "all";
   if (resultsBar && resultsText) {
-    if (isFiltered && filtered.length > 0) {
+    if (isFiltered && filteredEntries.length > 0) {
       resultsBar.hidden = false;
-      const parts = [`${filtered.length} outfit`];
+      const parts = [`${filteredEntries.length} outfit`];
       if (activeFilter !== "all") parts.push(activeFilter);
       if (query) parts.push(`"${rawQuery.trim()}"`);
       resultsText.textContent = `Menampilkan ${parts.join(" · ")}`;
@@ -337,8 +390,8 @@ function renderCatalog() {
     }
   }
 
-  emptyEl.hidden = filtered.length > 0;
-  if (filtered.length === 0 && emptyMessageEl) {
+  emptyEl.hidden = filteredEntries.length > 0;
+  if (filteredEntries.length === 0 && emptyMessageEl) {
     emptyMessageEl.textContent = query
       ? `Tidak ada outfit yang cocok untuk "${rawQuery.trim()}".`
       : `Belum ada outfit untuk ${activeFilter}.`;
@@ -346,6 +399,7 @@ function renderCatalog() {
 }
 
 function resetFilters() {
+  clearTimeout(searchDebounceTimer);
   if (searchInput) searchInput.value = "";
   activeFilter = "all";
   for (const btn of filterButtons) {
@@ -358,6 +412,7 @@ function resetFilters() {
 
 for (const btn of filterButtons) {
   btn.addEventListener("click", () => {
+    clearTimeout(searchDebounceTimer);
     activeFilter = btn.dataset.filter || "all";
     for (const other of filterButtons) {
       const active = other === btn;
@@ -368,9 +423,16 @@ for (const btn of filterButtons) {
   });
 }
 
-searchInput?.addEventListener("input", renderCatalog);
+searchInput?.addEventListener("input", () => {
+  if (clearSearchBtn) {
+    clearSearchBtn.hidden = searchInput.value.length === 0;
+  }
+  clearTimeout(searchDebounceTimer);
+  searchDebounceTimer = setTimeout(renderCatalog, SEARCH_DEBOUNCE_MS);
+});
 
 clearSearchBtn?.addEventListener("click", () => {
+  clearTimeout(searchDebounceTimer);
   if (searchInput) {
     searchInput.value = "";
     searchInput.focus();
@@ -379,6 +441,20 @@ clearSearchBtn?.addEventListener("click", () => {
 });
 
 resetFilterBtn?.addEventListener("click", resetFilters);
+loadMoreBtn?.addEventListener("click", appendNextBatch);
+
+// Infinite scroll otomatis saat pengunjung mendekati akhir grid
+if (scrollSentinel && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        appendNextBatch();
+      }
+    },
+    { rootMargin: "320px 0px" }
+  );
+  observer.observe(scrollSentinel);
+}
 
 copyLinkBtn?.addEventListener("click", async () => {
   if (!currentEntry) return;
@@ -403,16 +479,20 @@ function findByDeepLinkParam(param) {
   const compactTarget = stripLeadingZeros(normTarget);
   return catalogData.find((entry) => {
     if (entry.id === param) return true;
-    const tokens = [entry.id, entry.search_code || ""].map(normalizeToken);
-    return tokens.some((tok) => tok === normTarget || stripLeadingZeros(tok) === compactTarget);
+    return (
+      entry._codeTokens.includes(normTarget) ||
+      entry._compactTokens.includes(compactTarget)
+    );
   });
 }
 
 async function init() {
   try {
-    const response = await fetch("./data/catalog.json", { cache: "no-store" });
+    // Biarkan CDN Vercel + ETag browser mengelola cache (otomatis fresh di setiap deploy baru)
+    const response = await fetch("./data/catalog.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    catalogData = await response.json();
+    const raw = await response.json();
+    catalogData = indexCatalog(raw);
     renderCatalog();
 
     // Dukungan deep-link: ?code=milla001, ?code=milla1, ?id=milla_001
