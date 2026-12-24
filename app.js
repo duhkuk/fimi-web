@@ -5,6 +5,7 @@ const loadMoreBtn = document.getElementById("loadMoreBtn");
 const scrollSentinel = document.getElementById("scrollSentinel");
 const emptyEl = document.getElementById("emptyState");
 const emptyMessageEl = document.getElementById("emptyMessage");
+const emptySuggestionsEl = document.getElementById("emptySuggestions");
 const resetFilterBtn = document.getElementById("resetFilterBtn");
 const resultsBar = document.getElementById("resultsBar");
 const resultsText = document.getElementById("resultsText");
@@ -24,6 +25,7 @@ const yearEl = document.getElementById("year");
 const PAGE_SIZE = 24;
 const DEFER_RENDER_AFTER = 12;
 const SEARCH_DEBOUNCE_MS = 120;
+const VALID_PERSONAS = new Set(["Fitri", "Milla"]);
 
 if (yearEl) {
   yearEl.textContent = String(new Date().getFullYear());
@@ -191,6 +193,24 @@ function getCategoryKey(category) {
   return "default";
 }
 
+function createExternalArrowIcon() {
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("class", "item-cta-icon");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+
+  const path = document.createElementNS(svgNS, "path");
+  path.setAttribute("d", "M4.5 11.5 11.5 4.5M6 4.5h5.5V10");
+  svg.append(path);
+  return svg;
+}
+
 function resolveThumbWithFallback(imgEl, thumbPath, onFinalError) {
   let triedLocalFallback = false;
   imgEl.src = thumbPath;
@@ -217,6 +237,25 @@ function clearUrlCodeParam() {
     url.searchParams.delete("code");
     url.searchParams.delete("id");
     window.history.replaceState(null, "", url);
+  }
+}
+
+function syncPersonaUrlParam(filterValue) {
+  const url = new URL(window.location.href);
+  if (VALID_PERSONAS.has(filterValue)) {
+    url.searchParams.set("persona", filterValue);
+  } else {
+    url.searchParams.delete("persona");
+  }
+  window.history.replaceState(null, "", url);
+}
+
+function setActiveFilterUI(filterValue) {
+  activeFilter = filterValue;
+  for (const btn of filterButtons) {
+    const active = (btn.dataset.filter || "all") === filterValue;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", String(active));
   }
 }
 
@@ -260,8 +299,21 @@ function openOotdModal(entry) {
       thumb.loading = "lazy";
       thumb.decoding = "async";
       thumb.referrerPolicy = "no-referrer";
-      thumb.addEventListener("error", () => thumb.remove());
-      main.append(thumb);
+
+      if (item.in_stock && item.link) {
+        const thumbLink = document.createElement("a");
+        thumbLink.className = "item-thumb-link";
+        thumbLink.href = item.link;
+        thumbLink.target = "_blank";
+        thumbLink.rel = "noopener noreferrer";
+        thumbLink.setAttribute("aria-label", `Buka ${item.name} di Shopee`);
+        thumb.addEventListener("error", () => thumbLink.remove());
+        thumbLink.append(thumb);
+        main.append(thumbLink);
+      } else {
+        thumb.addEventListener("error", () => thumb.remove());
+        main.append(thumb);
+      }
     }
 
     const info = document.createElement("div");
@@ -293,7 +345,7 @@ function openOotdModal(entry) {
       link.href = item.link;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.textContent = "Beli di Shopee ↗";
+      link.append(document.createTextNode("Beli di Shopee"), createExternalArrowIcon());
       bottom.append(link);
     } else {
       const badge = document.createElement("span");
@@ -351,6 +403,7 @@ function createCard(entry, index) {
 
   const codeEl = document.createElement("span");
   codeEl.className = "ootd-code";
+  codeEl.setAttribute("translate", "no");
   codeEl.textContent = code;
 
   const titleEl = document.createElement("p");
@@ -387,6 +440,38 @@ function appendNextBatch() {
   updateLoadMoreUI();
 }
 
+function renderEmptySuggestions() {
+  if (!emptySuggestionsEl) return;
+  const sample = catalogData.slice(0, 3);
+  if (sample.length === 0) {
+    emptySuggestionsEl.hidden = true;
+    return;
+  }
+  emptySuggestionsEl.replaceChildren();
+  const label = document.createElement("span");
+  label.className = "suggestion-label";
+  label.textContent = "Coba kode:";
+  emptySuggestionsEl.append(label);
+
+  for (const entry of sample) {
+    const code = getSearchCode(entry);
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "suggestion-chip";
+    chip.setAttribute("translate", "no");
+    chip.textContent = code;
+    chip.addEventListener("click", () => {
+      if (searchInput) searchInput.value = code;
+      setActiveFilterUI("all");
+      syncPersonaUrlParam("all");
+      renderCatalog();
+      openOotdModal(entry);
+    });
+    emptySuggestionsEl.append(chip);
+  }
+  emptySuggestionsEl.hidden = false;
+}
+
 function renderCatalog() {
   const rawQuery = searchInput?.value || "";
   const query = rawQuery.trim().toLowerCase();
@@ -414,6 +499,7 @@ function renderCatalog() {
 
   renderedCount = 0;
   gridEl.replaceChildren();
+  gridEl.setAttribute("aria-busy", "false");
   appendNextBatch();
 
   const isFiltered = Boolean(query) || activeFilter !== "all";
@@ -422,7 +508,7 @@ function renderCatalog() {
       resultsBar.hidden = false;
       const parts = [`${filteredEntries.length} outfit`];
       if (activeFilter !== "all") parts.push(activeFilter);
-      if (query) parts.push(`"${rawQuery.trim()}"`);
+      if (query) parts.push(`“${rawQuery.trim()}”`);
       resultsText.textContent = `Menampilkan ${parts.join(" · ")}`;
     } else {
       resultsBar.hidden = true;
@@ -430,34 +516,30 @@ function renderCatalog() {
   }
 
   emptyEl.hidden = filteredEntries.length > 0;
-  if (filteredEntries.length === 0 && emptyMessageEl) {
-    emptyMessageEl.textContent = query
-      ? `Tidak ada outfit yang cocok untuk "${rawQuery.trim()}".`
-      : `Belum ada outfit untuk ${activeFilter}.`;
+  if (filteredEntries.length === 0) {
+    if (emptyMessageEl) {
+      emptyMessageEl.textContent = query
+        ? `Tidak ada outfit yang cocok untuk “${rawQuery.trim()}”.`
+        : `Belum ada outfit untuk ${activeFilter}.`;
+    }
+    renderEmptySuggestions();
   }
 }
 
 function resetFilters() {
   clearTimeout(searchDebounceTimer);
   if (searchInput) searchInput.value = "";
-  activeFilter = "all";
-  for (const btn of filterButtons) {
-    const isAll = btn.dataset.filter === "all";
-    btn.classList.toggle("is-active", isAll);
-    btn.setAttribute("aria-pressed", String(isAll));
-  }
+  setActiveFilterUI("all");
+  syncPersonaUrlParam("all");
   renderCatalog();
 }
 
 for (const btn of filterButtons) {
   btn.addEventListener("click", () => {
     clearTimeout(searchDebounceTimer);
-    activeFilter = btn.dataset.filter || "all";
-    for (const other of filterButtons) {
-      const active = other === btn;
-      other.classList.toggle("is-active", active);
-      other.setAttribute("aria-pressed", String(active));
-    }
+    const nextFilter = btn.dataset.filter || "all";
+    setActiveFilterUI(nextFilter);
+    syncPersonaUrlParam(nextFilter);
     renderCatalog();
   });
 }
@@ -532,19 +614,32 @@ async function init() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const raw = await response.json();
     catalogData = indexCatalog(raw);
+
+    const params = new URLSearchParams(window.location.search);
+    const personaParam = params.get("persona");
+    if (personaParam) {
+      const matchedPersona = [...VALID_PERSONAS].find(
+        (p) => p.toLowerCase() === personaParam.trim().toLowerCase()
+      );
+      if (matchedPersona) {
+        setActiveFilterUI(matchedPersona);
+      }
+    }
+
     renderCatalog();
 
     // Dukungan deep-link: ?code=milla001, ?code=milla1, ?id=milla_001
-    const params = new URLSearchParams(window.location.search);
     const targetParam = params.get("code") || params.get("id");
     if (targetParam) {
       const match = findByDeepLinkParam(targetParam);
       if (match) openOotdModal(match);
     }
   } catch (error) {
+    gridEl.replaceChildren();
+    gridEl.setAttribute("aria-busy", "false");
     emptyEl.hidden = false;
     if (emptyMessageEl) {
-      emptyMessageEl.textContent = "Gagal memuat katalog. Pastikan data/catalog.json tersedia.";
+      emptyMessageEl.textContent = "Gagal memuat katalog. Coba muat ulang halaman ini.";
     }
     console.error("Catalog load error:", error);
   }
