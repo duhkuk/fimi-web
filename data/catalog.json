@@ -13,35 +13,40 @@
         "category": "Atasan",
         "price": "Rp107.500",
         "link": "https://s.shopee.co.id/6AnbA4lTkX",
-        "in_stock": true
+        "in_stock": true,
+        "image_url": "https://down-id.img.susercontent.com/file/id-11134207-7rasb-m32zztlyey99b2@resize_w450_nl.webp"
       },
       {
         "name": "MKY Clothing Celana High Waist Jeans Kulot",
         "category": "Bawahan",
         "price": "Rp229.900",
         "link": "https://s.shopee.co.id/6L71MNkqPa",
-        "in_stock": true
+        "in_stock": true,
+        "image_url": "https://down-id.img.susercontent.com/file/b835ab71dd543890e45081dd51bc951b"
       },
       {
         "name": "PVN Jeno Sepatu Sneakers Sport Putih 439",
         "category": "Sepatu",
         "price": "Rp184.461",
         "link": "https://s.shopee.co.id/6VQRYgkD4d",
-        "in_stock": true
+        "in_stock": true,
+        "image_url": "https://down-id.img.susercontent.com/file/id-11134207-7rbk8-m9tlucr2fqk37c"
       },
       {
         "name": "Lozy Hijab Bawal Shawl Pashmina Ceruty",
         "category": "Hijab",
         "price": "Rp89.000",
         "link": "https://s.shopee.co.id/5LEUAXoeRQ",
-        "in_stock": true
+        "in_stock": true,
+        "image_url": "https://down-id.img.susercontent.com/file/id-11134207-81ztc-mwwhsm3l94hvdb@resize_w450_nl.webp"
       },
       {
         "name": "HaymeeIDN Baju Manset Lengan Panjang",
         "category": "Inner",
         "price": "Rp70.000",
         "link": "https://s.shopee.co.id/5VXuMqo16T",
-        "in_stock": true
+        "in_stock": true,
+        "image_url": "https://down-id.img.susercontent.com/file/sg-11134201-823oa-mp2qyvk06o75f6"
       }
     ]
   },

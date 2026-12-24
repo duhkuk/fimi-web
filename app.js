@@ -246,6 +246,24 @@ function openOotdModal(entry) {
     const row = document.createElement("div");
     row.className = "item-row";
 
+    const main = document.createElement("div");
+    main.className = "item-main";
+
+    const imgUrl = item.image_url || item.imageUrl || "";
+    if (imgUrl) {
+      const thumb = document.createElement("img");
+      thumb.className = "item-thumb";
+      thumb.src = imgUrl;
+      thumb.alt = item.name;
+      thumb.width = 56;
+      thumb.height = 56;
+      thumb.loading = "lazy";
+      thumb.decoding = "async";
+      thumb.referrerPolicy = "no-referrer";
+      thumb.addEventListener("error", () => thumb.remove());
+      main.append(thumb);
+    }
+
     const info = document.createElement("div");
     info.className = "item-info";
 
@@ -266,7 +284,8 @@ function openOotdModal(entry) {
     price.textContent = item.price;
 
     info.append(name, price);
-    row.append(info);
+    main.append(info);
+    row.append(main);
 
     if (item.in_stock) {
       const link = document.createElement("a");
