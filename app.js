@@ -384,7 +384,7 @@ function openOotdModal(entry) {
       img.src = imgUrl;
       img.alt = item.name;
       img.width = 240;
-      img.height = 300;
+      img.height = 240;
       img.loading = "lazy";
       img.decoding = "async";
       img.referrerPolicy = "no-referrer";
