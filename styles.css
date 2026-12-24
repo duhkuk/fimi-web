@@ -674,13 +674,73 @@ dialog[open]:where(:not([data-closing])) {
 }
 
 .item-category {
-  display: inline-block;
-  margin-bottom: 2px;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 5px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--cream);
+  color: var(--plum);
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--plum-muted);
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+}
+
+.item-category[data-category="atasan"] {
+  background: #ffe4f0;
+  color: #9d174d;
+  border-color: #f9b8d4;
+}
+
+.item-category[data-category="outer"] {
+  background: #ffedd5;
+  color: #9a3412;
+  border-color: #fdba74;
+}
+
+.item-category[data-category="inner"] {
+  background: #f3e8ff;
+  color: #6b21a8;
+  border-color: #d8b4fe;
+}
+
+.item-category[data-category="bawahan"] {
+  background: #e0f2fe;
+  color: #075985;
+  border-color: #7dd3fc;
+}
+
+.item-category[data-category="hijab"] {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.item-category[data-category="sepatu"] {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.item-category[data-category="tas"] {
+  background: #ffe4e6;
+  color: #9f1239;
+  border-color: #fda4af;
+}
+
+.item-category[data-category="dress"] {
+  background: #fae8ff;
+  color: #86198f;
+  border-color: #f0abfc;
+}
+
+.item-category[data-category="aksesori"] {
+  background: #ccfbf1;
+  color: #115e59;
+  border-color: #5eead4;
 }
 
 .item-name {

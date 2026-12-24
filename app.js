@@ -176,6 +176,21 @@ function getPersonaLabel(character) {
   return character || "Fimi Outfit";
 }
 
+function getCategoryKey(category) {
+  const raw = String(category || "").trim().toLowerCase();
+  if (!raw) return "default";
+  if (raw.includes("outer") || raw.includes("cardigan") || raw.includes("blazer") || raw.includes("jaket")) return "outer";
+  if (raw.includes("inner") || raw.includes("manset")) return "inner";
+  if (raw.includes("atasan") || raw.includes("tunik") || raw.includes("kemeja") || raw.includes("blouse") || raw.includes("top")) return "atasan";
+  if (raw.includes("bawahan") || raw.includes("celana") || raw.includes("rok") || raw.includes("jeans") || raw.includes("kulot")) return "bawahan";
+  if (raw.includes("hijab") || raw.includes("pashmina") || raw.includes("kerudung")) return "hijab";
+  if (raw.includes("sepatu") || raw.includes("sneaker") || raw.includes("sandal") || raw.includes("flat") || raw.includes("heel")) return "sepatu";
+  if (raw.includes("tas") || raw.includes("bag")) return "tas";
+  if (raw.includes("dress") || raw.includes("gamis") || raw.includes("set")) return "dress";
+  if (raw.includes("aksesori") || raw.includes("belt") || raw.includes("kacamata")) return "aksesori";
+  return "default";
+}
+
 function resolveThumbWithFallback(imgEl, thumbPath, onFinalError) {
   let triedLocalFallback = false;
   imgEl.src = thumbPath;
@@ -237,6 +252,7 @@ function openOotdModal(entry) {
     if (item.category) {
       const cat = document.createElement("span");
       cat.className = "item-category";
+      cat.dataset.category = getCategoryKey(item.category);
       cat.textContent = item.category;
       info.append(cat);
     }
