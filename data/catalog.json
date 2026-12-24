@@ -1,5 +1,51 @@
 [
   {
+    "id": "fitri001",
+    "search_code": "fitri001",
+    "character": "Fitri",
+    "format": "video",
+    "title": "Soft Sage Modest",
+    "thumbnail": "/thumbs/fitri001.webp",
+    "date": "2026-12-24",
+    "items": [
+      {
+        "name": "ADANTYA Long Tunik Zalfa Crinkle Sage",
+        "category": "Atasan",
+        "price": "Rp107.500",
+        "link": "https://s.shopee.co.id/6AnbA4lTkX",
+        "in_stock": true
+      },
+      {
+        "name": "MKY Clothing Celana High Waist Jeans Kulot",
+        "category": "Bawahan",
+        "price": "Rp229.900",
+        "link": "https://s.shopee.co.id/6L71MNkqPa",
+        "in_stock": true
+      },
+      {
+        "name": "PVN Jeno Sepatu Sneakers Sport Putih 439",
+        "category": "Sepatu",
+        "price": "Rp184.461",
+        "link": "https://s.shopee.co.id/6VQRYgkD4d",
+        "in_stock": true
+      },
+      {
+        "name": "Lozy Hijab Bawal Shawl Pashmina Ceruty",
+        "category": "Hijab",
+        "price": "Rp89.000",
+        "link": "https://s.shopee.co.id/5LEUAXoeRQ",
+        "in_stock": true
+      },
+      {
+        "name": "HaymeeIDN Baju Manset Lengan Panjang",
+        "category": "Inner",
+        "price": "Rp70.000",
+        "link": "https://s.shopee.co.id/5VXuMqo16T",
+        "in_stock": true
+      }
+    ]
+  },
+  {
     "id": "milla_001",
     "search_code": "milla001",
     "character": "Milla",
