@@ -294,8 +294,8 @@ function openOotdModal(entry) {
       thumb.className = "item-thumb";
       thumb.src = imgUrl;
       thumb.alt = item.name;
-      thumb.width = 84;
-      thumb.height = 84;
+      thumb.width = 104;
+      thumb.height = 104;
       thumb.loading = "lazy";
       thumb.decoding = "async";
       thumb.referrerPolicy = "no-referrer";
@@ -345,7 +345,7 @@ function openOotdModal(entry) {
       link.href = item.link;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.append(document.createTextNode("Beli di Shopee"), createExternalArrowIcon());
+      link.append(document.createTextNode("Shopee"), createExternalArrowIcon());
       bottom.append(link);
     } else {
       const badge = document.createElement("span");

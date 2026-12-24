@@ -830,8 +830,8 @@ dialog[open]:where(:not([data-closing])) {
 }
 
 .item-thumb {
-  width: 80px;
-  height: 80px;
+  width: 96px;
+  height: 96px;
   border-radius: 12px;
   object-fit: cover;
   display: block;
@@ -1088,8 +1088,8 @@ dialog[open]:where(:not([data-closing])) {
   }
 
   .item-thumb {
-    width: 88px;
-    height: 88px;
+    width: 104px;
+    height: 104px;
   }
 
   .sheet-handle {
