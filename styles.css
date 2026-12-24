@@ -660,9 +660,7 @@ dialog[open]:where(:not([data-closing])) {
 
 .item-row {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  align-items: stretch;
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -672,15 +670,15 @@ dialog[open]:where(:not([data-closing])) {
 .item-main {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
   flex: 1;
 }
 
 .item-thumb {
-  width: 56px;
-  height: 56px;
-  border-radius: 10px;
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
   object-fit: cover;
   flex-shrink: 0;
   border: 1px solid var(--border);
@@ -689,6 +687,10 @@ dialog[open]:where(:not([data-closing])) {
 
 .item-info {
   min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .item-category {
@@ -769,11 +771,21 @@ dialog[open]:where(:not([data-closing])) {
   color: var(--plum);
 }
 
+.item-bottom {
+  width: 100%;
+  margin-top: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .item-price {
-  margin: 3px 0 0;
-  color: var(--plum-muted);
-  font-size: 0.82rem;
-  font-weight: 600;
+  margin: 0;
+  color: var(--plum);
+  font-size: 0.85rem;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
@@ -782,12 +794,12 @@ dialog[open]:where(:not([data-closing])) {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 9px 14px;
+  padding: 7px 13px;
   border-radius: var(--radius-pill);
   background: var(--pink);
   color: #ffffff;
   text-decoration: none;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   box-shadow: 0 3px 10px rgba(255, 85, 162, 0.28);
   transition: background-color 0.16s ease, transform 0.12s ease;
@@ -890,10 +902,15 @@ dialog[open]:where(:not([data-closing])) {
 
   dialog:modal {
     margin: auto;
-    width: min(92vw, 460px);
+    width: min(92vw, 480px);
     max-height: 85dvh;
     border: 1px solid var(--border);
     border-radius: 20px;
+  }
+
+  .item-thumb {
+    width: 88px;
+    height: 88px;
   }
 
   .sheet-handle {

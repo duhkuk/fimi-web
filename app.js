@@ -255,8 +255,8 @@ function openOotdModal(entry) {
       thumb.className = "item-thumb";
       thumb.src = imgUrl;
       thumb.alt = item.name;
-      thumb.width = 56;
-      thumb.height = 56;
+      thumb.width = 84;
+      thumb.height = 84;
       thumb.loading = "lazy";
       thumb.decoding = "async";
       thumb.referrerPolicy = "no-referrer";
@@ -279,13 +279,13 @@ function openOotdModal(entry) {
     name.className = "item-name";
     name.textContent = item.name;
 
+    const bottom = document.createElement("div");
+    bottom.className = "item-bottom";
+
     const price = document.createElement("p");
     price.className = "item-price";
     price.textContent = item.price;
-
-    info.append(name, price);
-    main.append(info);
-    row.append(main);
+    bottom.append(price);
 
     if (item.in_stock) {
       const link = document.createElement("a");
@@ -294,13 +294,17 @@ function openOotdModal(entry) {
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = "Beli di Shopee ↗";
-      row.append(link);
+      bottom.append(link);
     } else {
       const badge = document.createElement("span");
       badge.className = "item-out-of-stock";
       badge.textContent = "Stok Habis";
-      row.append(badge);
+      bottom.append(badge);
     }
+
+    info.append(name, bottom);
+    main.append(info);
+    row.append(main);
 
     dialogBody.append(row);
   }
