@@ -338,7 +338,14 @@ function openOotdModal(entry) {
   dialogItemCount.textContent = `${items.length} produk di outfit ini`;
   dialogBody.replaceChildren();
 
-  for (const item of items) {
+  // 2-kolom auto-layout (masonry): urutan kiri-kanan natural & tinggi tiap kartu fleksibel
+  const colLeft = document.createElement("div");
+  colLeft.className = "masonry-col";
+  const colRight = document.createElement("div");
+  colRight.className = "masonry-col";
+  dialogBody.append(colLeft, colRight);
+
+  items.forEach((item, idx) => {
     const card = document.createElement("article");
     card.className = item.in_stock ? "product-card" : "product-card is-sold-out";
 
@@ -346,7 +353,7 @@ function openOotdModal(entry) {
     const links = item.in_stock ? getItemLinks(item) : [];
     const primaryLink = links[0] || null;
 
-    // --- Top Media (1:1 photo + floating category badge) ---
+    // --- Top Media (4:5 photo + floating category badge) ---
     const media = document.createElement("div");
     media.className = "product-media";
     media.dataset.category = catKey;
@@ -377,7 +384,7 @@ function openOotdModal(entry) {
       img.src = imgUrl;
       img.alt = item.name;
       img.width = 240;
-      img.height = 240;
+      img.height = 300;
       img.loading = "lazy";
       img.decoding = "async";
       img.referrerPolicy = "no-referrer";
@@ -402,7 +409,7 @@ function openOotdModal(entry) {
       media.append(mediaContent);
     }
 
-    // --- Bottom Info (Name, Price, Marketplace Actions) ---
+    // --- Bottom Info (Compact Name, Price, Marketplace Actions) ---
     const body = document.createElement("div");
     body.className = "product-body";
 
@@ -437,8 +444,8 @@ function openOotdModal(entry) {
 
     body.append(name, price, actions);
     card.append(media, body);
-    dialogBody.append(card);
-  }
+    (idx % 2 === 0 ? colLeft : colRight).append(card);
+  });
 
   if (copyLinkBtn) {
     copyLinkBtn.textContent = "Salin Link Outfit";

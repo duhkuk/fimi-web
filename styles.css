@@ -793,24 +793,31 @@ dialog[open]:where(:not([data-closing])) {
 }
 
 .dialog-body {
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 0;
   padding: 12px 14px 16px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-content: start;
+  display: flex;
+  align-items: flex-start;
   gap: 10px;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
-.product-card {
+.masonry-col {
+  flex: 1 1 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
+  gap: 10px;
+}
+
+.product-card {
+  display: block;
+  width: 100%;
   border: 1px solid var(--border);
   border-radius: 14px;
   overflow: hidden;
-  background: var(--surface);
+  background: var(--bg);
   box-shadow: 0 2px 8px rgba(72, 34, 59, 0.05);
 }
 
@@ -820,7 +827,7 @@ dialog[open]:where(:not([data-closing])) {
 
 .product-media {
   position: relative;
-  flex-shrink: 0;
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
   background: var(--cream);
@@ -952,35 +959,33 @@ dialog[open]:where(:not([data-closing])) {
 }
 
 .product-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 8px 9px 9px;
+  display: block;
+  padding: 9px 10px 10px;
   background: var(--bg);
 }
 
 .product-name {
   margin: 0;
   font-weight: 600;
-  font-size: 0.72rem;
-  line-height: 1.3;
+  font-size: 0.73rem;
+  line-height: 1.32;
   color: var(--plum-muted);
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .product-price {
-  margin: 3px 0 0;
+  margin: 4px 0 0;
   color: var(--plum);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .product-actions {
-  margin-top: auto;
-  padding-top: 7px;
+  margin-top: 8px;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -1137,6 +1142,10 @@ dialog[open]:where(:not([data-closing])) {
 
   .dialog-body {
     padding: 16px;
+    gap: 12px;
+  }
+
+  .masonry-col {
     gap: 12px;
   }
 
