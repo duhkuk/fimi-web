@@ -196,11 +196,11 @@ function getCategoryKey(category) {
 function createExternalArrowIcon() {
   const svgNS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(svgNS, "svg");
-  svg.setAttribute("class", "item-cta-icon");
+  svg.setAttribute("class", "market-btn-icon");
   svg.setAttribute("viewBox", "0 0 16 16");
   svg.setAttribute("fill", "none");
   svg.setAttribute("stroke", "currentColor");
-  svg.setAttribute("stroke-width", "2");
+  svg.setAttribute("stroke-width", "2.1");
   svg.setAttribute("stroke-linecap", "round");
   svg.setAttribute("stroke-linejoin", "round");
   svg.setAttribute("aria-hidden", "true");
@@ -209,6 +209,63 @@ function createExternalArrowIcon() {
   path.setAttribute("d", "M4.5 11.5 11.5 4.5M6 4.5h5.5V10");
   svg.append(path);
   return svg;
+}
+
+function createPlaceholderIcon() {
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("class", "product-placeholder-icon");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.6");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+
+  const p1 = document.createElementNS(svgNS, "path");
+  p1.setAttribute("d", "M6 8h12l-1 12H7L6 8Z");
+  const p2 = document.createElementNS(svgNS, "path");
+  p2.setAttribute("d", "M9 8V6a3 3 0 0 1 6 0v2");
+  svg.append(p1, p2);
+  return svg;
+}
+
+function detectPlatform(platformHint, url) {
+  const hint = String(platformHint || "").trim().toLowerCase();
+  const lowerUrl = String(url || "").toLowerCase();
+  if (hint.includes("shopee") || lowerUrl.includes("shopee")) {
+    return { key: "shopee", label: "Shopee" };
+  }
+  if (hint.includes("tiktok") || lowerUrl.includes("tiktok")) {
+    return { key: "tiktok", label: "TikTok" };
+  }
+  if (hint.includes("tokopedia") || lowerUrl.includes("tokopedia")) {
+    return { key: "tokopedia", label: "Tokopedia" };
+  }
+  return { key: "other", label: platformHint || "Beli" };
+}
+
+function getItemLinks(item) {
+  const result = [];
+  const seen = new Set();
+  const pushLink = (platformHint, url) => {
+    const cleanUrl = String(url || "").trim();
+    if (!cleanUrl || seen.has(cleanUrl)) return;
+    seen.add(cleanUrl);
+    const meta = detectPlatform(platformHint, cleanUrl);
+    result.push({ platform: meta.key, label: meta.label, url: cleanUrl });
+  };
+
+  if (Array.isArray(item.links)) {
+    for (const entry of item.links) {
+      if (entry && entry.url) pushLink(entry.platform || entry.label, entry.url);
+    }
+  }
+  if (item.link) pushLink("shopee", item.link);
+  if (item.tiktok_link) pushLink("tiktok", item.tiktok_link);
+  if (item.tokopedia_link) pushLink("tokopedia", item.tokopedia_link);
+  return result;
 }
 
 function resolveThumbWithFallback(imgEl, thumbPath, onFinalError) {
@@ -282,83 +339,105 @@ function openOotdModal(entry) {
   dialogBody.replaceChildren();
 
   for (const item of items) {
-    const row = document.createElement("div");
-    row.className = "item-row";
+    const card = document.createElement("article");
+    card.className = item.in_stock ? "product-card" : "product-card is-sold-out";
 
-    const main = document.createElement("div");
-    main.className = "item-main";
+    const catKey = getCategoryKey(item.category);
+    const links = item.in_stock ? getItemLinks(item) : [];
+    const primaryLink = links[0] || null;
 
-    const imgUrl = item.image_url || item.imageUrl || "";
-    if (imgUrl) {
-      const thumb = document.createElement("img");
-      thumb.className = "item-thumb";
-      thumb.src = imgUrl;
-      thumb.alt = item.name;
-      thumb.width = 104;
-      thumb.height = 104;
-      thumb.loading = "lazy";
-      thumb.decoding = "async";
-      thumb.referrerPolicy = "no-referrer";
-
-      if (item.in_stock && item.link) {
-        const thumbLink = document.createElement("a");
-        thumbLink.className = "item-thumb-link";
-        thumbLink.href = item.link;
-        thumbLink.target = "_blank";
-        thumbLink.rel = "noopener noreferrer";
-        thumbLink.setAttribute("aria-label", `Buka ${item.name} di Shopee`);
-        thumb.addEventListener("error", () => thumbLink.remove());
-        thumbLink.append(thumb);
-        main.append(thumbLink);
-      } else {
-        thumb.addEventListener("error", () => thumb.remove());
-        main.append(thumb);
-      }
-    }
-
-    const info = document.createElement("div");
-    info.className = "item-info";
+    // --- Top Media (1:1 photo + floating category badge) ---
+    const media = document.createElement("div");
+    media.className = "product-media";
+    media.dataset.category = catKey;
 
     if (item.category) {
       const cat = document.createElement("span");
-      cat.className = "item-category";
-      cat.dataset.category = getCategoryKey(item.category);
+      cat.className = "item-category product-cat-badge";
+      cat.dataset.category = catKey;
       cat.textContent = item.category;
-      info.append(cat);
+      media.append(cat);
     }
 
+    const buildPlaceholder = () => {
+      const ph = document.createElement("div");
+      ph.className = "product-placeholder";
+      ph.append(createPlaceholderIcon());
+      const phText = document.createElement("span");
+      phText.textContent = item.category || "Produk";
+      ph.append(phText);
+      return ph;
+    };
+
+    const imgUrl = item.image_url || item.imageUrl || "";
+    let mediaContent;
+    if (imgUrl) {
+      const img = document.createElement("img");
+      img.className = "product-img";
+      img.src = imgUrl;
+      img.alt = item.name;
+      img.width = 240;
+      img.height = 240;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      img.addEventListener("error", () => {
+        img.replaceWith(buildPlaceholder());
+      });
+      mediaContent = img;
+    } else {
+      mediaContent = buildPlaceholder();
+    }
+
+    if (primaryLink) {
+      const mediaLink = document.createElement("a");
+      mediaLink.className = "product-media-link";
+      mediaLink.href = primaryLink.url;
+      mediaLink.target = "_blank";
+      mediaLink.rel = "noopener noreferrer";
+      mediaLink.setAttribute("aria-label", `Buka ${item.name} di ${primaryLink.label}`);
+      mediaLink.append(mediaContent);
+      media.append(mediaLink);
+    } else {
+      media.append(mediaContent);
+    }
+
+    // --- Bottom Info (Name, Price, Marketplace Actions) ---
+    const body = document.createElement("div");
+    body.className = "product-body";
+
     const name = document.createElement("p");
-    name.className = "item-name";
+    name.className = "product-name";
     name.textContent = item.name;
 
-    const bottom = document.createElement("div");
-    bottom.className = "item-bottom";
-
     const price = document.createElement("p");
-    price.className = "item-price";
+    price.className = "product-price";
     price.textContent = item.price;
-    bottom.append(price);
 
-    if (item.in_stock) {
-      const link = document.createElement("a");
-      link.className = "item-cta";
-      link.href = item.link;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.append(document.createTextNode("Shopee"), createExternalArrowIcon());
-      bottom.append(link);
+    const actions = document.createElement("div");
+    actions.className = "product-actions";
+
+    if (links.length > 0) {
+      for (const linkObj of links) {
+        const btn = document.createElement("a");
+        btn.className = "market-btn";
+        btn.dataset.platform = linkObj.platform;
+        btn.href = linkObj.url;
+        btn.target = "_blank";
+        btn.rel = "noopener noreferrer";
+        btn.append(document.createTextNode(linkObj.label), createExternalArrowIcon());
+        actions.append(btn);
+      }
     } else {
       const badge = document.createElement("span");
       badge.className = "item-out-of-stock";
       badge.textContent = "Stok Habis";
-      bottom.append(badge);
+      actions.append(badge);
     }
 
-    info.append(name, bottom);
-    main.append(info);
-    row.append(main);
-
-    dialogBody.append(row);
+    body.append(name, price, actions);
+    card.append(media, body);
+    dialogBody.append(card);
   }
 
   if (copyLinkBtn) {
