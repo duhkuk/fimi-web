@@ -793,9 +793,12 @@ dialog[open]:where(:not([data-closing])) {
 }
 
 .dialog-body {
-  padding: 14px 14px 16px;
+  flex: 1;
+  min-height: 0;
+  padding: 12px 14px 16px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
   gap: 10px;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -805,7 +808,7 @@ dialog[open]:where(:not([data-closing])) {
   display: flex;
   flex-direction: column;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
   background: var(--surface);
   box-shadow: 0 2px 8px rgba(72, 34, 59, 0.05);
@@ -817,8 +820,9 @@ dialog[open]:where(:not([data-closing])) {
 
 .product-media {
   position: relative;
+  flex-shrink: 0;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
   background: var(--cream);
   overflow: hidden;
 }
@@ -951,33 +955,32 @@ dialog[open]:where(:not([data-closing])) {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 10px;
+  padding: 8px 9px 9px;
   background: var(--bg);
 }
 
 .product-name {
   margin: 0;
-  font-weight: 700;
-  font-size: 0.8rem;
-  line-height: 1.32;
-  color: var(--plum);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  font-weight: 600;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: var(--plum-muted);
+  white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .product-price {
-  margin: 5px 0 0;
+  margin: 3px 0 0;
   color: var(--plum);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .product-actions {
   margin-top: auto;
-  padding-top: 9px;
+  padding-top: 7px;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -985,17 +988,17 @@ dialog[open]:where(:not([data-closing])) {
 
 .market-btn {
   flex: 1 1 auto;
-  min-height: 36px;
+  min-height: 34px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 7px 10px;
+  padding: 6px 10px;
   border-radius: var(--radius-pill);
   background: var(--plum);
   color: #ffffff;
   text-decoration: none;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 700;
   transition: filter 0.15s ease, transform 0.12s ease;
 }
@@ -1138,7 +1141,7 @@ dialog[open]:where(:not([data-closing])) {
   }
 
   .product-name {
-    font-size: 0.84rem;
+    font-size: 0.76rem;
   }
 
   .sheet-handle {
