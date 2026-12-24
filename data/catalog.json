@@ -64,21 +64,24 @@
         "category": "Outer",
         "price": "Rp102.690",
         "link": "https://s.shopee.co.id/9fNQc7VHTH",
-        "in_stock": true
+        "in_stock": true,
+        "image_url": "https://down-id.img.susercontent.com/file/id-11134201-81ztm-mvpzaf6010cqf5.webp"
       },
       {
         "name": "Zalmore Basic T-Shirt Putih",
         "category": "Inner",
         "price": "Rp68.000",
         "link": "https://s.shopee.co.id/5VXre77EG7",
-        "in_stock": true
+        "in_stock": true,
+        "image_url": "https://down-id.img.susercontent.com/file/id-11134207-81ztj-mspct9nsb0nb83.webp"
       },
       {
         "name": "It's Basic Jeans Boyfriend Black Highwaist",
         "category": "Bawahan",
         "price": "Rp145.000",
         "link": "https://s.shopee.co.id/7fcME5yyrY",
-        "in_stock": true
+        "in_stock": true,
+        "image_url": "https://down-id.img.susercontent.com/file/id-11134207-81ztq-mt9qezwqvjt55d.webp"
       }
     ]
   }
