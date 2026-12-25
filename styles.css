@@ -976,14 +976,6 @@ dialog[open]:where(:not([data-closing])) {
   overflow: hidden;
 }
 
-.product-price {
-  margin: 4px 0 0;
-  color: var(--plum);
-  font-size: 0.84rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
 .product-actions {
   margin-top: 8px;
   display: flex;

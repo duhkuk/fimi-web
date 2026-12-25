@@ -409,17 +409,13 @@ function openOotdModal(entry) {
       media.append(mediaContent);
     }
 
-    // --- Bottom Info (Compact Name, Price, Marketplace Actions) ---
+    // --- Bottom Info (Compact Name & Marketplace Actions) ---
     const body = document.createElement("div");
     body.className = "product-body";
 
     const name = document.createElement("p");
     name.className = "product-name";
     name.textContent = item.name;
-
-    const price = document.createElement("p");
-    price.className = "product-price";
-    price.textContent = item.price;
 
     const actions = document.createElement("div");
     actions.className = "product-actions";
@@ -442,7 +438,7 @@ function openOotdModal(entry) {
       actions.append(badge);
     }
 
-    body.append(name, price, actions);
+    body.append(name, actions);
     card.append(media, body);
     (idx % 2 === 0 ? colLeft : colRight).append(card);
   });

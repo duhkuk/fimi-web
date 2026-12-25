@@ -1,5 +1,40 @@
 [
   {
+    "id": "milla_001",
+    "search_code": "milla001",
+    "character": "Milla",
+    "format": "video",
+    "title": "Warm Knit Minimalist",
+    "thumbnail": "/thumbs/milla_001.webp",
+    "date": "2026-12-22",
+    "items": [
+      {
+        "name": "Cardigan Rajut Oversize Coklat",
+        "category": "Outer",
+        "price": "Rp102.690",
+        "link": "https://s.shopee.co.id/9fNQc7VHTH",
+        "in_stock": true,
+        "image_url": "https://down-id.img.susercontent.com/file/id-11134201-81ztm-mvpzaf6010cqf5.webp"
+      },
+      {
+        "name": "Zalmore Basic T-Shirt Putih",
+        "category": "Inner",
+        "price": "Rp68.000",
+        "link": "https://s.shopee.co.id/5VXre77EG7",
+        "in_stock": true,
+        "image_url": "https://down-id.img.susercontent.com/file/id-11134207-81ztj-mspct9nsb0nb83.webp"
+      },
+      {
+        "name": "It's Basic Jeans Boyfriend Black Highwaist",
+        "category": "Bawahan",
+        "price": "Rp145.000",
+        "link": "https://s.shopee.co.id/7fcME5yyrY",
+        "in_stock": true,
+        "image_url": "https://down-id.img.susercontent.com/file/id-11134207-81ztq-mt9qezwqvjt55d.webp"
+      }
+    ]
+  },
+  {
     "id": "fitri001",
     "search_code": "fitri001",
     "character": "Fitri",
@@ -47,41 +82,6 @@
         "link": "https://s.shopee.co.id/5VXuMqo16T",
         "in_stock": true,
         "image_url": "https://down-id.img.susercontent.com/file/sg-11134201-823oa-mp2qyvk06o75f6"
-      }
-    ]
-  },
-  {
-    "id": "milla_001",
-    "search_code": "milla001",
-    "character": "Milla",
-    "format": "video",
-    "title": "Warm Knit Minimalist",
-    "thumbnail": "/thumbs/milla_001.webp",
-    "date": "2026-12-22",
-    "items": [
-      {
-        "name": "Cardigan Rajut Oversize Coklat",
-        "category": "Outer",
-        "price": "Rp102.690",
-        "link": "https://s.shopee.co.id/9fNQc7VHTH",
-        "in_stock": true,
-        "image_url": "https://down-id.img.susercontent.com/file/id-11134201-81ztm-mvpzaf6010cqf5.webp"
-      },
-      {
-        "name": "Zalmore Basic T-Shirt Putih",
-        "category": "Inner",
-        "price": "Rp68.000",
-        "link": "https://s.shopee.co.id/5VXre77EG7",
-        "in_stock": true,
-        "image_url": "https://down-id.img.susercontent.com/file/id-11134207-81ztj-mspct9nsb0nb83.webp"
-      },
-      {
-        "name": "It's Basic Jeans Boyfriend Black Highwaist",
-        "category": "Bawahan",
-        "price": "Rp145.000",
-        "link": "https://s.shopee.co.id/7fcME5yyrY",
-        "in_stock": true,
-        "image_url": "https://down-id.img.susercontent.com/file/id-11134207-81ztq-mt9qezwqvjt55d.webp"
       }
     ]
   }
