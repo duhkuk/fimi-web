@@ -1,5 +1,40 @@
 [
   {
+    "id": "milla002",
+    "search_code": "milla002",
+    "character": "Milla",
+    "format": "video",
+    "title": "Monochrome Tweed Chic",
+    "thumbnail": "/thumbs/milla002.webp",
+    "date": "2026-12-25",
+    "items": [
+      {
+        "name": "karakiri - Viena Tweed Top",
+        "category": "Atasan",
+        "price": "Rp289.000",
+        "link": "https://s.shopee.co.id/1gLEVx5M8J",
+        "in_stock": true,
+        "image_url": "https://down-id.img.susercontent.com/file/id-11134207-7rbk2-m750f79h7ja99f.webp"
+      },
+      {
+        "name": "karakiri - Jolie Pants | Wide Leg Trousers | Culotte Pants",
+        "category": "Bawahan",
+        "price": "Rp289.000",
+        "link": "https://s.shopee.co.id/2BHV6s3S7Q",
+        "in_stock": true,
+        "image_url": "https://down-id.img.susercontent.com/file/id-11134207-7quky-lk1zwpbxvt4ad1.webp"
+      },
+      {
+        "name": "URBAN&CO Clare Basic Flatshoes",
+        "category": "Sepatu",
+        "price": "Rp156.832",
+        "link": "https://s.shopee.co.id/20y4uZ45SP",
+        "in_stock": true,
+        "image_url": "https://down-id.img.susercontent.com/file/id-11134207-81zte-mtxjcboa3ria69.webp"
+      }
+    ]
+  },
+  {
     "id": "milla_001",
     "search_code": "milla001",
     "character": "Milla",
