@@ -1,40 +1,5 @@
 [
   {
-    "id": "fitri002",
-    "search_code": "fitri002",
-    "character": "Fitri",
-    "format": "video",
-    "title": "Blue Stripe Layering",
-    "thumbnail": "/thumbs/fitri002.webp",
-    "date": "2026-12-26",
-    "items": [
-      {
-        "name": "Outer Wanita | Elanor Outer | HULM",
-        "category": "Outer",
-        "price": "Rp114.275",
-        "link": "https://s.shopee.co.id/1LiOsPLOlR",
-        "in_stock": true,
-        "image_url": "https://down-id.img.susercontent.com/file/id-11134207-7rasc-m2gm92qfn8msc2.webp"
-      },
-      {
-        "name": "HULM - Hartley Striped Oversized Shirt | Kemeja Salur Oversized Wanita",
-        "category": "Atasan",
-        "price": "Rp95.069",
-        "link": "https://s.shopee.co.id/5VXxqH4XzD",
-        "in_stock": true,
-        "image_url": "https://down-id.img.susercontent.com/file/id-11134207-8224s-ml37pot6nqio92.webp"
-      },
-      {
-        "name": "High Waist Pants Wanita | Orion Pintuck Pants | HULM",
-        "category": "Bawahan",
-        "price": "Rp123.878",
-        "link": "https://s.shopee.co.id/1gLFH1K85X",
-        "in_stock": true,
-        "image_url": "https://down-id.img.susercontent.com/file/id-11134207-7rash-m322srnc4b2p5e.webp"
-      }
-    ]
-  },
-  {
     "id": "milla002",
     "search_code": "milla002",
     "character": "Milla",
@@ -66,6 +31,41 @@
         "link": "https://s.shopee.co.id/20y4uZ45SP",
         "in_stock": true,
         "image_url": "https://down-id.img.susercontent.com/file/id-11134207-81zte-mtxjcboa3ria69.webp"
+      }
+    ]
+  },
+  {
+    "id": "fitri002",
+    "search_code": "fitri002",
+    "character": "Fitri",
+    "format": "video",
+    "title": "Blue Stripe Layering",
+    "thumbnail": "/thumbs/fitri002.webp",
+    "date": "2026-12-26",
+    "items": [
+      {
+        "name": "Outer Wanita | Elanor Outer | HULM",
+        "category": "Outer",
+        "price": "Rp114.275",
+        "link": "https://s.shopee.co.id/1LiOsPLOlR",
+        "in_stock": true,
+        "image_url": "https://down-id.img.susercontent.com/file/id-11134207-7rasc-m2gm92qfn8msc2.webp"
+      },
+      {
+        "name": "HULM - Hartley Striped Oversized Shirt | Kemeja Salur Oversized Wanita",
+        "category": "Atasan",
+        "price": "Rp95.069",
+        "link": "https://s.shopee.co.id/5VXxqH4XzD",
+        "in_stock": true,
+        "image_url": "https://down-id.img.susercontent.com/file/id-11134207-8224s-ml37pot6nqio92.webp"
+      },
+      {
+        "name": "High Waist Pants Wanita | Orion Pintuck Pants | HULM",
+        "category": "Bawahan",
+        "price": "Rp123.878",
+        "link": "https://s.shopee.co.id/1gLFH1K85X",
+        "in_stock": true,
+        "image_url": "https://down-id.img.susercontent.com/file/id-11134207-7rash-m322srnc4b2p5e.webp"
       }
     ]
   },
